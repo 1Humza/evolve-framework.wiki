@@ -38,7 +38,7 @@ Returns name of Class that the `Custom Object` was created from.\
 ```css
 GetUUID( customobject CustomObject )
 ```
-```Returns integer```\
+```Returns number```\
 Returns unique ID assigned to all `Custom Objects`.\
 <br />
 ```css
