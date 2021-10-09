@@ -1,7 +1,7 @@
 Modules that come with the Evolve.
 
 ## Custom Objects
-This module creates Custom Objects defined by Classes you create.
+This module creates Custom Objects defined by classes you create within the `Classes` folder under `Modules`.
 
 #### Methods
 ```css
