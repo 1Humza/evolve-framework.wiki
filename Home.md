@@ -3,9 +3,8 @@ Everything will be kept within `Server Script Service`.
 
 ![image](https://user-images.githubusercontent.com/70859111/136673922-497a53b9-709a-421f-bd7b-343db5e6e15d.png)
 
-### Folders
-The Modules are organized with between these 4 sub folders:
-- Classes
+### Access
+Classes and user created modules are organized between these three categories:
 - Client
   - Only accessible via the client-side scripts.
 - Server
