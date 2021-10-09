@@ -1,7 +1,5 @@
 Modules that come with the Evolve.
 
-# Modules
-
 ### Custom Objects
 This module creates Custom Objects defined by Classes you create.
 
