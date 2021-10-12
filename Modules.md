@@ -12,13 +12,13 @@ This module supports property replication to clients. It follows the same rules 
 new( instance Object, string Class, ... )
 ```
 ```Returns instance, ...``` alongside any additional variables returned from class defined `new`.\
-Creates new `Custom Object` based on `new` constructor defined in the class specified by the second argument. Any more arguments will be passed to the user defined `new` constructor.\
+Creates new `CustomObject` based on `new` constructor defined in the class specified by the second argument. Any more arguments will be passed to the user defined `new` constructor.\
 <br />
 ```css
 Wrap( instance Object, string Class )
 ```
 ```Returns customobject```\
-Wraps passed Object into `Custom Object`. Allows you to transform existing instances into `Custom Objects` to retain properties and explorer hierarchy.\
+Wraps passed Object into `CustomObject`. Allows you to transform existing instances into `CustomObject`s to retain properties and explorer hierarchy.\
 <br />
 
 ```css
@@ -60,7 +60,7 @@ local CO = require("CustomObjects") --Require "CustomObjects" module
 --new--
 local Rain = CO.new("Rain") --Contingent on "Rain" class being created and "new" constructor must return an Instance
 if not Rain.IsFalling then --Accessing "IsFalling" property of rain (Returns nil if it does not exist *DOES NOT ERROR*)
-	Rain:Start() --Starts rain if it was not already falling. Contingent on "Start" function defined within the "Rain" class
+   Rain:Start() --Starts rain if it was not already falling. Contingent on "Start" function defined within the "Rain" class
 end
 
 
