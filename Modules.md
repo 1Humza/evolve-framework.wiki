@@ -106,10 +106,9 @@ Creates new `Event` of type `ClassName`. Handles parenting and naming if it is a
 This module incorporates stravant's *Good Signal* module. It offers a very performant alternative to `Bindable Event`s using the new [Task Library](https://developer.roblox.com/en-us/api-reference/lua-docs/task). Passing "Signal" to this function will create a custom `RBXScriptConnection` and return it.
 
 #### Usage
-I will show a simple example of a car being purchased. A purchase "Signal" event is defined in the "Car" class. It is then Fired within the Car class' "Purchase" function.
+I will show a simple example of a car being purchased. A purchase "Signal" event is defined in the "Car" class. It is then Fired within the Car class' "Purchase" function and the firing event is connected to and acted upon in a third script.
 ```lua
---Class Module Script
-
+--Car Class Module Script
 local Car = {}
 
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
