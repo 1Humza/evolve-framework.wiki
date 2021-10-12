@@ -19,6 +19,7 @@ Wrap( instance Object, string Class )
 ```
 ```Returns customobject```\
 Wraps passed Object into `CustomObject`. Allows you to transform existing instances into `CustomObject`s to retain properties and explorer hierarchy.\
+If second argument `Class` is not provided, thread will yield until `Object` is wrapped via another thread. *Useful in waiting for `CustomObject` to load somewhere else before continuing.*
 <br />
 
 ```css
