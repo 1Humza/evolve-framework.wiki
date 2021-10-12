@@ -24,7 +24,9 @@ Wraps passed Object into `Custom Object`. Allows you to transform existing insta
 ```css
 Clone( customobject CustomObject )
 ```
-```Returns customobject```
+```Returns customobject```\
+Forwards `Clone` function call to base instance, duplicates all custom properties assigned, calls `Initialize` method within class of Cloned `CustomObject` (if defined), and generates new UUID.\
+*NOTE: Do __NOT__ call `Clone` function within an `Initialize` function. A safety is in place to error in the case, without it, an infinite loop of cloning would occur.*
 <br />
 <br />
 ```css
@@ -45,12 +47,50 @@ GetUUID( customobject CustomObject )
 ```Returns number```\
 Returns unique ID assigned to all `Custom Objects`.\
 <br />
-```css
-AddSearchBank( customobject CustomObject )
+<br />
+#### Usage
+Here's an example incorporating all of the above methods.
+```lua
+--Some script
+
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
+local CO = require("CustomObjects") --Require "CustomObjects" module
+
+
+--new--
+local Rain = CO.new("Rain") --Contingent on "Rain" class being created and "new" constructor must return an Instance
+if not Rain.IsFalling then --Accessing "IsFalling" property of rain (Returns nil if it does not exist *DOES NOT ERROR*)
+	Rain:Start() --Starts rain if it was not already falling. Contingent on "Start" function defined within the "Rain" class
+end
+
+
+--Wrap--
+local Ground = CO.Wrap(workspace.Baseplate,"Ground") --Contingent on "Ground" class being created
+Ground.Hardness = 100 --Setting "Hardness" as a custom property with value 100
+Ground.Anchored = true --You can also address properties that exist within the Instance; in this example it is BasePart property: "Anchored"
+Ground:Break() --Contingent on "Break" function being defined in the existing "Ground" class
+
+
+--Clone--
+local newGround = Ground:Clone() --Clones base instance along with all properties and returns a new CustomObject (with new UUID)
+Ground:Destroy() --Calling destroy on CustomObject will Destroy base instance and remove the CustomObject wrapper
+newGround.Parent = workspace --Addressing BasePart "Parent" property of base instance
+Ground = newGround
+
+
+--GetObject--
+local newPart = Instance.new("Part")
+newPart.Parent = Ground:GetObject() --"GetObject" function was needed here since you cannot set the "Parent" of an instance to a CustomObject, or as Roblox sees it, a table
+
+
+--GetClassName--
+print(Ground:GetClassName()) --prints "Ground"
+
+
+--GetUUID--
+print(Ground:GetUUID()) --prints "6"
+
 ```
-```Returns nil```
-<br />
-<br />
 <br />
 
 
@@ -102,3 +142,4 @@ local typeof = require("typeof") --Overwrites existing `typeof` function with ou
 <br />
 <br />
 <br />
+ 
