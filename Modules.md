@@ -19,7 +19,7 @@ Wrap( instance Object, string Class )
 ```
 ```Returns customobject```\
 Wraps passed Object into `CustomObject`. Allows you to transform existing instances into `CustomObject`s to retain properties and explorer hierarchy.\
-If second argument `Class` is not provided, thread will yield until `Object` is wrapped via another thread. *Useful in waiting for `CustomObject` to load somewhere else before continuing.*
+If second argument `Class` is not provided, thread will yield until `Object` is wrapped via another thread. *Useful in waiting for `CustomObject` to load via another thread before continuing.*
 <br />
 
 ```css
@@ -138,13 +138,13 @@ local CO = require("CustomObjects") --Require "CustomObjects" module
 
 local Car = CO.Wrap(workspace.Car)
 
-Car.Purchase:Connect(function()
+Car.Purchased:Connect(function()
    print("Car was purchased!")
 end)
 ```
 Although this example lacks practicality, you can see the custom "Signal" Event being  initialized, connected to, and fired, displaying the cross script functionality available with the new bindable event alternative, "Signal".\
 \
-*This use case does not cover all possible events being created but they follow the same construction procedure as displayed in the first script.*
+*This use case does not cover all possible event types being created but they follow the same construction procedure as displayed in the first script example.*
 <br />
 <br />
 <br />
