@@ -33,19 +33,19 @@ Forwards `Clone` function call to base instance, duplicates all custom propertie
 GetObject( customobject CustomObject )
 ```
 ```Returns instance```\
-Returns base instance that the `Custom Object` wrapper is applied to.\
+Returns base instance that the `CustomObject` wrapper is applied to.\
 <br />
 ```css
 GetClassName( customobject CustomObject )
 ```
 ```Returns string```\
-Returns name of Class that the `Custom Object` was created from.\
+Returns name of Class that the `CustomObject` was created from.\
 <br />
 ```css
 GetUUID( customobject CustomObject )
 ```
 ```Returns number```\
-Returns unique ID assigned to all `Custom Objects`.\
+Returns unique ID assigned to all `CustomObject`s.\
 <br />
 <br />
 #### Usage
@@ -60,7 +60,7 @@ local CO = require("CustomObjects") --Require "CustomObjects" module
 --new--
 local Rain = CO.new("Rain") --Contingent on "Rain" class being created and "new" constructor must return an Instance
 if not Rain.IsFalling then --Accessing "IsFalling" property of rain (Returns nil if it does not exist *DOES NOT ERROR*)
-   Rain:Start() --Starts rain if it was not already falling. Contingent on "Start" function defined within the "Rain" class
+    Rain:Start() --Starts rain if it was not already falling. Contingent on "Start" function defined within the "Rain" class
 end
 
 
@@ -95,7 +95,7 @@ print(Ground:GetUUID()) --prints "6"
 
 
 ## Events
-This module creates Custom Objects defined by Classes you create.
+This module handles creation of Events.
 
 #### Methods
 ```css
@@ -104,6 +104,47 @@ new( string ClassName )
 ```Returns instance``` or ```Returns RBXScriptConnection```\
 Creates new `Event` of type `ClassName`. Handles parenting and naming if it is an `instance`.\
 This module incorporates stravant's *Good Signal* module. It offers a very performant alternative to `Bindable Event`s using the new [Task Library](https://developer.roblox.com/en-us/api-reference/lua-docs/task). Passing "Signal" to this function will create a custom `RBXScriptConnection` and return it.
+
+#### Usage
+I will show a simple example of a car being purchased. A purchase "Signal" event is defined in the "Car" class. It is then Fired within the Car class' "Purchase" function.
+```lua
+--Class Module Script
+
+local Car = {}
+
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
+local Events = require("Events") --Require "Events" module
+
+Car.Purchased = Events.new("Signal")
+
+function Car:Purchase()
+   self.Purchased:Fire()
+end
+
+return Car
+```
+```lua
+--Some script
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
+local CO = require("CustomObjects") --Require "CustomObjects" module
+
+local Car = CO.Wrap(workspace.Car,"Car")
+Car:Purchase()
+```
+```lua
+--Some other script
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
+local CO = require("CustomObjects") --Require "CustomObjects" module
+
+local Car = CO.Wrap(workspace.Car)
+
+Car.Purchase:Connect(function()
+   print("Car was purchased!")
+end)
+```
+Although this example lacks practicality, you can see the custom "Signal" Event being  initialized, connected to, and fired, displaying the cross script functionality available with the new bindable event alternative, "Signal".\
+\
+*This use case does not cover all possible events being created but they follow the same construction procedure as displayed in the first script.*
 <br />
 <br />
 <br />
