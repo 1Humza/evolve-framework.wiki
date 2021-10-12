@@ -5,7 +5,6 @@ This module creates Custom Objects defined by classes you create within the `Cla
 
 #### Replication
 This module supports property replication to clients. It follows the same rules as instance replication.\
-*NOTE: Custom Objects is designed to be fully compatible with Streaming Enabled.*
 
 #### Methods
 ```css
@@ -18,7 +17,7 @@ Creates new `CustomObject` based on `new` constructor defined in the class speci
 Wrap( instance Object, string Class )
 ```
 ```Returns customobject```\
-Wraps passed Object into `CustomObject`. Allows you to transform existing instances into `CustomObject`s to retain properties and explorer hierarchy.\
+Wraps passed Object into `CustomObject`. Allows you to transform existing instances into `CustomObjects` to retain properties and explorer hierarchy.\
 If second argument `Class` is not provided, thread will yield until `Object` is wrapped via another thread. *Useful in waiting for `CustomObject` to load via another thread before continuing.*
 <br />
 
@@ -46,7 +45,7 @@ Returns name of Class that the `CustomObject` was created from.\
 GetUUID( customobject CustomObject )
 ```
 ```Returns number```\
-Returns unique ID assigned to all `CustomObject`s.\
+Returns unique ID assigned to all `CustomObjects`.\
 <br />
 <br />
 #### Usage
@@ -104,7 +103,7 @@ new( string ClassName )
 ```
 ```Returns instance``` or ```Returns RBXScriptConnection```\
 Creates new `Event` of type `ClassName`. Handles parenting and naming if it is an `instance`.\
-This module incorporates stravant's *Good Signal* module. It offers a very performant alternative to `Bindable Event`s using the new [Task Library](https://developer.roblox.com/en-us/api-reference/lua-docs/task). Passing "Signal" to this function will create a custom `RBXScriptConnection` and return it.
+This module incorporates stravant's *Good Signal* module. It offers a very performant alternative to `BindableEvents` using the new [Task Library](https://developer.roblox.com/en-us/api-reference/lua-docs/task). Passing "Signal" to this function will create a custom `RBXScriptConnection` and return it.
 
 #### Usage
 I will show a simple example of a car being purchased. A purchase "Signal" event is defined in the "Car" class. It is then Fired within the Car class' "Purchase" function and the firing event is connected to and acted upon in a third script.
@@ -164,6 +163,22 @@ new ( string Type )
 | Type              | Description                           |
 |-------------------|---------------------------------------|
 | `CountedDictionary` | `#` Operator works on the returned table. Allows to easily get length of non-array. |
+
+#### Usage
+```lua
+--Some script
+
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve"))
+local Table = require("Table") --Require "Table" module
+
+local tbl = {["One"]=1,["Two"]=2,["Three"]=3} --Made a dictionary
+print(#tbl) --prints "0"
+
+local tbl = Table.new("CountedDictionary") --Made counted dictionary
+tbl["One"]=1,tbl["Two"]=2,tbl["Three"]=3 --Inputting values
+print(#tbl) --prints "3"
+
+```
 <br />
 <br />
 <br />
@@ -176,8 +191,18 @@ This module returns a `function`. It is designed to expand on what is returned f
 --Some script
 
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve"))
+local CO = require("CustomObjects") --Require "CustomObjects" module
 
-local typeof = require("typeof") --Overwrites existing `typeof` function with our extended version.
+
+local Ground = CO.Wrap(workspace.Baseplate,"Ground") --Contingent on "Ground" class being created
+
+
+print(typeof(Ground)) --Using the original 'typeof' function, 'print' outputs "table"
+---
+local typeof = require("typeof") --Overwrites existing 'typeof' function with our extended version.
+---
+print(typeof(Ground)) --Using our extended 'typeof' function, 'print' outputs "CustomObject"
+
 ```
 
 <br />
