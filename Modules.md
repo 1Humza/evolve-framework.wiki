@@ -149,7 +149,9 @@ Although this example lacks practicality, you can see the custom "Signal" Event 
 <br />
 
 ## Maid
-Maid class incorporated from Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html).
+Maid class incorporated from Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html).\
+*Works with Signal Event created via `Events` module.*
+
 <br />
 <br />
 <br />
@@ -201,7 +203,7 @@ print(typeof(Signal)) --Using the original 'typeof' function, 'print' outputs "t
 ---
 local typeof = require("typeof") --Overwrites existing 'typeof' function with our extended version.
 ---
-print(typeof(Signal)) --Using our extended 'typeof' function, 'print' outputs "RBXScriptSignal"
+print(typeof(Signal)) --Using our extended 'typeof' function, 'print' outputs "RBXScriptConnection"
 
 ```
 
