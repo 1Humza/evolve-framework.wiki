@@ -191,17 +191,17 @@ This module returns a `function`. It is designed to expand on what is returned f
 --Some script
 
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve"))
-local CO = require("CustomObjects") --Require "CustomObjects" module
+local Signal = require("CustomObjects") --Require "CustomObjects" module
 
 
-local Ground = CO.Wrap(workspace.Baseplate,"Ground") --Contingent on "Ground" class being created
+local Signal = Events.new("Signal") --Contingent on "Ground" class being created
 
 
-print(typeof(Ground)) --Using the original 'typeof' function, 'print' outputs "table"
+print(typeof(Signal)) --Using the original 'typeof' function, 'print' outputs "table"
 ---
 local typeof = require("typeof") --Overwrites existing 'typeof' function with our extended version.
 ---
-print(typeof(Ground)) --Using our extended 'typeof' function, 'print' outputs "CustomObject"
+print(typeof(Signal)) --Using our extended 'typeof' function, 'print' outputs "RBXScriptSignal"
 
 ```
 
