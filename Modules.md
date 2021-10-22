@@ -4,7 +4,7 @@ Modules that come with the Evolve Framework.
 This module creates Custom Objects defined by classes you create within the `Classes` folder under `Modules`.
 
 #### Replication
-This module supports property replication to clients. It follows the same rules as instance replication.\
+This module supports state replication to clients. It follows the same rules as existing Roblox instance state replication.\
 Replication only occurs when the base instance is parented to a replicated directory.
 
 | Replicated Directories | Non Replicated Directories |
