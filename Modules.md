@@ -5,6 +5,17 @@ This module creates Custom Objects defined by classes you create within the `Cla
 
 #### Replication
 This module supports property replication to clients. It follows the same rules as instance replication.\
+Replication only occurs when the base instance is parented to a replicated directory.
+
+| Replicated Directories | Non Replicated Directories |
+|------------------------|----------------------------|
+| Workspace              | Replicated First           |
+| Players                | Network Client             |
+| ReplicatedStorage      | ServerScriptService        |
+| StarterGui             | ServerStorage              |
+| StarterPack            | nil                        |
+| StarterPlayer          |                            |
+<br />
 
 #### Methods
 ```css
