@@ -1,4 +1,13 @@
 Here I will show you basic usage of the framework so you can grasp some sort of workflow.
+## Using the Module Loader
+At the core of Evolve is the module loader. You should require it at the beginning of every script.
+```lua
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve"))
+```
+It's not the prettiest line of code but it allows us to then require our modules very easily.
+```lua
+local CO = require("CustomObjects")
+```
 
 ## Create a Class
 The first thing you need to do is make a class.
@@ -56,3 +65,35 @@ redDoor.Opened = false --since the variable is assigned as a property of the Doo
 
 print(redDoor:IsOpen()) --prints 'false'
 ```
+
+## Replication
+Since the above code creates a new Custom Object with our Door class, it's currently parented to nil. Replication only occurs when the base instance is parented to a replicated directory.
+##### Replicated Directories
+Properties of objects parented to any of the below will replicate state changes to clients.
+  * Workspace
+  * Players
+  * Lighting
+  * ReplicatedStorage
+  * StarterGui
+  * StarterPack
+  * StarterPlayer
+##### Non Replicated Directories
+Properties of objects parented to the below will *NOT* replicate state changes to clients.
+  * ReplicatedFirst
+  * NetworkClient
+  * ServerScriptService
+  * ServerStorage
+  * nil
+
+*NOTE: This is true outside of this framework; it is standard Roblox replication behavior.*
+
+```lua
+--Some localscript
+
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
+local CO = require("CustomObjects") --Require "CustomObjects" module
+
+CO:Wrap(
+
+```
+
