@@ -67,25 +67,7 @@ print(redDoor:IsOpen()) --prints 'false'
 ```
 
 ## Replication
-Since the above code creates a new Custom Object with our Door class, it's currently parented to nil. Replication only occurs when the base instance is parented to a replicated directory.
-##### Replicated Directories
-Properties of objects parented to any of the below will replicate state changes to clients.
-  * Workspace
-  * Players
-  * Lighting
-  * ReplicatedStorage
-  * StarterGui
-  * StarterPack
-  * StarterPlayer
-##### Non Replicated Directories
-Properties of objects parented to the below will *NOT* replicate state changes to clients.
-  * ReplicatedFirst
-  * NetworkClient
-  * ServerScriptService
-  * ServerStorage
-  * nil
-
-*NOTE: This is true outside of this framework; it is standard Roblox replication behavior.*
+Since the above code creates a **new** `Custom Object` with our `Door` class, it's currently parented to nil. Thus, we must parent it to a replicated directory such as `workspace` to allow the client to synchronize with its state.
 
 ```lua
 --Some localscript
