@@ -70,6 +70,13 @@ print(redDoor:IsOpen()) --prints 'false'
 Since the above code creates a **new** `Custom Object` with our `Door` class, it's currently parented to nil. Thus, we must parent it to a replicated directory such as `workspace` to allow the client to synchronize with its state.
 
 ```lua
+--Continuation of script block above
+
+Door.Parent = workspace --Parenting Door to workspace(replicated directory) will trigger replication of state to the client
+
+```
+Now let's get into how we reference a replicated custom object.
+```lua
 --Some localscript
 
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
