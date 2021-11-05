@@ -10,10 +10,14 @@ local CO = require("CustomObjects")
 ```
 
 ## Create a Class
-The first thing you need to do is make a class.
-
+The first thing you need to do is make a class. You can easily do this by using the `Create Class` button in the plugin.\
+![](https://media.discordapp.net/attachments/692227064203575297/905868079983099954/unknown.png)\
+With this opened, we can see a field to name our class and designate specific modules to be visible on `Server`, `Client` or both(`Shared`). `Parent to selection` can be used for creating subclasses.\
+<img width="220" alt="image" src="https://user-images.githubusercontent.com/70859111/140442763-de4a8ab3-ec25-4b33-bb4a-dd04b2f12534.png">\
+Once clicking `Create Class`, your selection will be automatically placed on the new class. This operation will create a new `Folder` and two modules(since we only selected two of the three code visibility types).\
+<img width="220" alt="image" src="https://user-images.githubusercontent.com/70859111/140443541-fe61a787-b212-49c7-818a-ae11ded68f3f.png">
 ```lua
---Door Class Module Script
+--Door Class Server Module Script
 local Door = {}
 
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
@@ -85,4 +89,3 @@ local CO = require("CustomObjects") --Require "CustomObjects" module
 CO:Wrap(
 
 ```
-
