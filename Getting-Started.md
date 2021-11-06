@@ -79,13 +79,15 @@ Since the above code creates a **new** `Custom Object` with our `Door` class, it
 Door.Parent = workspace --Parenting Door to workspace(replicated directory) will trigger replication of state to the client
 
 ```
-Now let's get into how we reference a replicated custom object.
+Now let's get into how we reference our replicated `Custom Object`.
 ```lua
 --Some localscript
 
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
 local CO = require("CustomObjects") --Require "CustomObjects" module
 
-CO:Wrap(
+CO.Wrap(workspace:WaitForChild("Door")) --Without a specific class specified as the second argument, yields
+					--until Custom Object finished replicating onto client
 
 ```
+
