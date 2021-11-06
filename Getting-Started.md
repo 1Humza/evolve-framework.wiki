@@ -49,7 +49,7 @@ end
 
 return Door
 ```
-```
+```lua
 --Door Class Server Module Script
 
 local Door = {}
@@ -62,7 +62,7 @@ function Door:Initialize() --Called every time Custom Object is created using th
 end
 
 function Door:ClientFunction()
-	print("Door client function called")
+   print("Door client function called")
 end
 
 return Door
@@ -107,14 +107,13 @@ Now let's get into how we reference our replicated `Custom Object` on clients.
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
 local CO = require("CustomObjects") --Require "CustomObjects" module
 
-local Door = CO.Wrap(workspace:WaitForChild("Door")) --Without a specific class specified as the second argument, yields
-					--until Custom Object finished replicating onto client
-                    --prints `Door client initialized`
+local Door = CO.Wrap(workspace:WaitForChild("Door")) --Without a specific class specified as the second argument, yields-
+					             --until Custom Object finished replicating onto client.
+                                                     --prints 'Door client initialized'
                     
-Door:ClientFunction() --prints `Door client function called`
+Door:ClientFunction() --prints 'Door client function called'
 
-print(Door:Await("Test")) --after yield, prints `true`
+print(Door:Await("Test")) --after yield, prints 'true'
 
 ```
-This 
 
