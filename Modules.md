@@ -58,6 +58,12 @@ GetUUID( customobject CustomObject )
 ```Returns number```\
 Returns unique ID assigned to all `CustomObjects`.\
 <br />
+```css
+Await( customobject CustomObject, string Property )
+```
+```Returns number```\
+Yields until `Property` of `CustomObject` is assigned a value.
+<br />
 <br />
 #### Usage
 Here's an example incorporating all of the above methods.
