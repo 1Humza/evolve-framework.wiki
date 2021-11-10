@@ -22,6 +22,8 @@ local Door = {}
 
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
 
+local Events = require("Events")
+
 function Door.new(Color) --This function is only called when 'new' function through Custom Objects module.
    local newDoor = Instance.new("Part")
    newDoor.BrickColor = Color --Parameters are passed through to this constructor from 'new' function of Custom Objects module.
@@ -29,28 +31,31 @@ function Door.new(Color) --This function is only called when 'new' function thro
 end
 
 function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function. Also runs when 'Clone' is called on a CustomObject.
-   self.Opened = false
+   self.OpenStatus = false
 end
 
 
---Below are user defined functions of the class--
+--Below are user defined properties of the class--
+
+Door.Opened = Events.new("Signal") --Create new Custom Signal
 
 function Door:Open()
-   self.Opened = true
+   self.OpenStatus = true
+   self.Opened:Fire()
 end
 
 function Door:Close()
-   self.Opened = false
+   self.OpenStatus = false
 end
 
 function Door:IsOpen()
-   return self.Opened
+   return self.OpenStatus
 end
 
 return Door
 ```
 ```lua
---Door Class Server Module Script
+--Door Class Client Module Script
 
 local Door = {}
 
@@ -83,7 +88,7 @@ redDoor:Open()
 
 print(redDoor:IsOpen()) --prints 'true' since variable is set to true in code above.
 
-redDoor.Opened = false --since the variable is assigned as a property of the Door we can skip using the function and set the value ourselves.
+redDoor.OpenStatus = false --since the variable is assigned as a property of the Door we can skip using the function and set the value ourselves.
 
 print(redDoor:IsOpen()) --prints 'false'
 ```
@@ -94,10 +99,10 @@ Since the above code creates a **new** `CustomObject` with our `Door` class, it'
 ```lua
 --Continuation of script block above
 
-Door.Parent = workspace --Parenting Door to workspace(replicated directory) will trigger replication of state to the client
+redDoor.Parent = workspace --Parenting Door to workspace(replicated directory) will trigger replication of state to the client
 
 wait(1)
-Door.Test = true
+redDoor.Test = true
 -- Value used in `Await` function in script block below
 ```
 Now let's get into how we reference our replicated `CustomObject` on clients.
@@ -107,7 +112,7 @@ Now let's get into how we reference our replicated `CustomObject` on clients.
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
 local CO = require("CustomObjects") --Require "CustomObjects" module
 
-local Door = CO.Wrap(workspace:WaitForChild("Door")) --Without a specific class specified as the second argument, yields-
+local redDoor = CO.Wrap(workspace:WaitForChild("Door")) --Without a specific class specified as the second argument, yields-
 					             --until Custom Object finished replicating onto client.
                                                      --prints 'Door client initialized'
                     
