@@ -89,7 +89,7 @@ print(redDoor:IsOpen()) --prints 'false'
 ```
 
 ## Replication
-Since the above code creates a **new** `Custom Object` with our `Door` class, it's currently parented to nil. Thus, we must parent it to a replicated directory such as `workspace` to allow the client to synchronize with its state.
+Since the above code creates a **new** `CustomObject` with our `Door` class, it's currently parented to nil. Thus, we must parent it to a replicated directory such as `workspace` to allow the client to synchronize with its state.
 
 ```lua
 --Continuation of script block above
@@ -100,7 +100,7 @@ wait(1)
 Door.Test = true
 -- Value used in `Await` function in script block below
 ```
-Now let's get into how we reference our replicated `Custom Object` on clients.
+Now let's get into how we reference our replicated `CustomObject` on clients.
 ```lua
 --Some localscript
 
@@ -117,3 +117,30 @@ print(Door:Await("Test")) --after yield, prints 'true'
 
 ```
 
+## Removal
+Effectively cleaning up `CustomObjects` on removal is important to avoid memory leaks.\
+We can do this using `Maids` and an integrated `_CleanUp` function within our class, which is run whenever the `CustomObject` is removed.
+
+#### What constitutes removal?
+Removal refers to `Destroy` or `Remove`being called on a `CustomObject`.\
+Here is an example of proper removal practice:
+```
+--Door Class Client Module Script
+
+...
+
+local Maid = require("Maid")
+local maid = Maid.new()
+
+function Door:Initialize()
+    ...
+    
+    maid:GiveTask(self.Opened:Connect(function() --Giving maid "Opened" Signal to later clean
+       ...
+    end))
+    
+   function self._CleanUp()
+       maid:DoCleaning() --Maid will clean up "Opened" Signal to avoid memory leak
+   end
+end
+```
