@@ -65,12 +65,8 @@ Await( customobject CustomObject, string Property )
 Yields until `Property` of `CustomObject` is assigned a value.
 <br />
 <br />
-#### UUID Assignment
-Because this framework is focused on efficiency with Streaming Enabled, I have employed the use of a custom UUID assignment system. This allows clients to remember the identity of streamed out Instances (and reassign `CustomObject` wrappers) when they are streamed back in, which is unfortunately not native behavior.
-
-***Important***: *It is crucial that you keep the plugin installed and enabled when editting games that utilize the CustomObjects module.*
-
-This is because UUID's are assigned as Instances are created and removed to avoid unneccessary load times on runtime.
+#### Tracking Custom Objects with Streaming Enabled
+Because this framework is focused on efficiency with Streaming Enabled, I have employed the use of a custom UUID assignment system. This allows clients to remember the identity of streamed out Instances (and reassign `CustomObject` wrappers accordingly) when they are streamed back in, which is unfortunately not native behavior.
 
 #### Usage
 Here's an example incorporating all of the above methods.
