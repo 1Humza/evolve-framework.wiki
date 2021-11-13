@@ -68,6 +68,12 @@ Yields until `Property` of `CustomObject` is assigned a value.
 #### Tracking Custom Objects with Streaming Enabled
 Because this framework is focused on efficiency with Streaming Enabled, I have employed the use of a custom UUID assignment system. This allows clients to remember the identity of streamed out Instances (and reassign `CustomObject` wrappers accordingly) when they are streamed back in, which is unfortunately not native behavior.
 
+#### Subclasses
+You can organize classes nested inside other classes. Just as an instance can have descendants. With a class named "Knob" in the `SubClasses` folder of a class named "Door", it can be referenced in a `Wrap` function by separating each class with a period: `.` .
+```lua
+CO.Wrap(Instance, "Door.Knob") --Initializes only the Knob class. References its location through the Door class.
+```
+
 #### Usage
 Here's an example incorporating all of the above methods.
 ```lua
