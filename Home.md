@@ -1,7 +1,7 @@
 This wiki will hopefully be all the documentation needed to utilize the framework. \
 Everything will be kept within `ServerScriptService`.
 
-![image](https://user-images.githubusercontent.com/70859111/136673922-497a53b9-709a-421f-bd7b-343db5e6e15d.png)
+![image](https://cdn.discordapp.com/attachments/692227064203575297/929778928216850453/unknown.png)
 
 ### Module Access
 Classes and user created modules are organized between these three categories:
