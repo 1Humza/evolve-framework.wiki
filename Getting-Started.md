@@ -130,12 +130,12 @@ print(Door:Await("Test")) --after yield, prints 'true'
 
 ## Removal
 Effectively cleaning up `CustomObjects` on removal is important to avoid memory leaks.\
-We can do this using a `Maid` provided with 
+We can do this using a `Maid` provided through our `Initialization` function. A fresh `Maid` is provided whenever the CustomObject is streamed in/created.
 
 #### What constitutes removal?
 Removal refers to `Destroy` or `Remove`being called on a `CustomObject`.\
 Here is an example of proper removal practice:
-```
+```lua
 --Door Class Client Module Script
 
 ...
@@ -143,9 +143,9 @@ Here is an example of proper removal practice:
 function Door:Initialize(maid)
     ...
     
-    maid:GiveTask(self.Opened:Connect(function() --Giving maid "Opened" Signal to later clean
+    maid:GiveTask(self.Opened:Connect(function() --Giving maid Signal to later clean
        ...
-    end))--Connection will be cleaned when `CustomObject` is streamed out or removed
+    end)) --Connection will be cleaned when `CustomObject` is streamed out or Destroy()'ed
     
 end
 ```
