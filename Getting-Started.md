@@ -134,7 +134,7 @@ We can do this using a `Maid` provided through our `Initialization` function. A 
 
 #### What constitutes removal?
 Alongside `Destroy()` and `Remove()`being called on a `CustomObject`, it's important to note that parenting a `CustomObject` to `nil` also triggers removal related processes(this happens either manually or more commonly when an `CustomObject` is streamed out). \
-Here is an example of proper removal practice:
+Here is a simple example preparing a `CustomObject` for removal:
 ```lua
 --Door Class Client Module Script
 
