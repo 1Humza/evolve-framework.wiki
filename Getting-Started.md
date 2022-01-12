@@ -24,13 +24,14 @@ local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolv
 
 local Events = require("Events")
 
-function Door.new(Color) --This function is only called when 'new' function through Custom Objects module.
+function Door.new(self, Color) --Called every time Custom Object is created.
+   self:Initialize() --Schedules `Initialize` function to be called after `new` function returns.
    local newDoor = Instance.new("Part")
-   newDoor.BrickColor = Color --Parameters are passed through to this constructor from 'new' function of Custom Objects module.
+   newDoor.BrickColor = Color --Parameters are passed through to this constructor.
    return newDoor --Returns an Instance of which wrapper will be applied to.
 end
 
-function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function. Also runs when 'Clone' is called on a CustomObject.
+function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function or whenever called manually within another script.
    self.OpenStatus = false
 end
 
@@ -61,8 +62,11 @@ local Door = {}
 
 local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
 
-function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function.
-				--Also runs when 'Clone' is called on a CustomObject.
+function Door.new(self)
+   self:Initialize() --Make sure object is automatically initialized after this function.
+end
+
+function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function or whenever called manually within another script.
    print("Door client initialized")
 end
 
@@ -94,7 +98,7 @@ print(redDoor:IsOpen()) --prints 'false'
 ```
 
 ## Replication
-Since the above code creates a **new** `CustomObject` with our `Door` class, it's currently parented to nil. Thus, we must parent it to a replicated directory such as `workspace` to allow the client to synchronize with its state.
+Since the above code creates a **new** `CustomObject` with our `Door` class currently parented to nil. Thus, we must parent it to a replicated directory such as `workspace` to allow the client to synchronize with its state.
 
 ```lua
 --Continuation of script block above
@@ -103,7 +107,6 @@ redDoor.Parent = workspace --Parenting Door to workspace(replicated directory) w
 
 wait(1)
 redDoor.Test = true
--- Value used in `Await` function in script block below
 ```
 Now let's get into how we reference our replicated `CustomObject` on clients.
 ```lua
@@ -113,10 +116,11 @@ local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolv
 local CO = require("CustomObjects") --Require "CustomObjects" module
 
 local redDoor = CO.Wrap(workspace:WaitForChild("Door")) --Without a specific class specified as the second argument, yields-
-					             --until Custom Object finished replicating onto client.
-                                                     --prints 'Door client initialized'
+					                --until Custom Object finished replicating onto client.
+                                                        --prints 'Door client initialized'
                     
 Door:ClientFunction() --prints 'Door client function called'
+
 
 print(Door:Await("Test")) --after yield, prints 'true'
 
@@ -124,7 +128,7 @@ print(Door:Await("Test")) --after yield, prints 'true'
 
 ## Removal
 Effectively cleaning up `CustomObjects` on removal is important to avoid memory leaks.\
-We can do this using `Maids` and an integrated `_CleanUp` function within our class, which is run whenever the `CustomObject` is removed.
+We can do this using a `Maid` provided with 
 
 #### What constitutes removal?
 Removal refers to `Destroy` or `Remove`being called on a `CustomObject`.\
@@ -134,18 +138,12 @@ Here is an example of proper removal practice:
 
 ...
 
-local Maid = require("Maid")
-local maid = Maid.new()
-
-function Door:Initialize()
+function Door:Initialize(maid)
     ...
     
     maid:GiveTask(self.Opened:Connect(function() --Giving maid "Opened" Signal to later clean
        ...
-    end))
+    end))--Connection will be cleaned when `CustomObject` is streamed out or removed
     
-   function self._CleanUp()
-       maid:DoCleaning() --Maid will clean up "Opened" Signal to avoid memory leak
-   end
 end
 ```
