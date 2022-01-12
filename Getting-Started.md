@@ -31,7 +31,8 @@ function Door.new(self, Color) --Called every time Custom Object is created.
    return newDoor --Returns an Instance of which wrapper will be applied to.
 end
 
-function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function or whenever called manually within another script.
+function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function 
+                           --or whenever called manually within another script.
    self.OpenStatus = false
 end
 
@@ -66,7 +67,8 @@ function Door.new(self)
    self:Initialize() --Make sure object is automatically initialized after this function.
 end
 
-function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function or whenever called manually within another script.
+function Door:Initialize() --Called every time Custom Object is created using this class after 'new' function 
+                           --or whenever called manually within another script.
    print("Door client initialized")
 end
 
