@@ -133,7 +133,7 @@ Effectively cleaning up `CustomObjects` on removal is important to avoid memory 
 We can do this using a `Maid` provided through our `Initialization` function. A fresh `Maid` is provided whenever the CustomObject is streamed in/created.
 
 #### What constitutes removal?
-Removal refers to `Destroy` or `Remove`being called on a `CustomObject`.\
+Alongside `Destroy()` and `Remove()`being called on a `CustomObject`, it's important to note that parenting a `CustomObject` to `nil` also triggers removal related processes(this happens either manually or more commonly when an `CustomObject` is streamed out). \
 Here is an example of proper removal practice:
 ```lua
 --Door Class Client Module Script
@@ -145,7 +145,7 @@ function Door:Initialize(maid)
     
     maid:GiveTask(self.Opened:Connect(function() --Giving maid Signal to later clean
        ...
-    end)) --Connection will be cleaned when `CustomObject` is streamed out or Destroy()'ed
+    end)) --Connection will be cleaned when `CustomObject` is streamed out / Destroy()'ed
     
 end
 ```
