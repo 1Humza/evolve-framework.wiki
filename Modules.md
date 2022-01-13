@@ -27,7 +27,7 @@ Clone( customobject CustomObject )
 ```
 ```Returns customobject```\
 Forwards `Clone` function call to base instance, duplicates all custom properties assigned, calls `Initialize` method within class of Cloned `CustomObject` (if defined), and generates new UUID.\
-*NOTE: Do __NOT__ call `Clone` function within an `Initialize` function. A safety is in place to error in the case, without it, an infinite loop of cloning would occur.*\
+*NOTE: Do __NOT__ call `Clone` function within an `Initialize` function. A safety is in place to error in this case, without it, an infinite loop of cloning would occur.*\
 <br />
 ```css
 GetUUID( customobject CustomObject )
@@ -55,7 +55,8 @@ Returns Signal that is invoked when `CustomObject` with index `string` Property 
 <br />
 <br />
 #### Replication
-Replication was by far the most challenging aspect to design for this framework. Here's how it works. It parallels rules existing Roblox instance state replication follows. Replication only occurs when the base instance is parented to a replicated directory.
+Replication was by far the most challenging aspect to design for this framework. Here's how it works:\
+It parallels rules existing Roblox instance state replication follows. Specifically, it only occurs when the base instance is parented to a replicated directory.
 
 | Replicated Directories | Non Replicated Directories |
 |------------------------|----------------------------|
@@ -80,7 +81,7 @@ You can organize classes nested inside other classes. Just as an instance can ha
 ```lua
 CO.Wrap(Instance, "Door.Knob") --Initializes only the Knob class. References its location through the Door class.
 ```
-The above code would also work if `Door` was not a class folder. Instead, if it was a folder with just other classes inside, it would be considered a class directory just as the `SubClasses` folder is.
+The above code would also work if `Door` was not a class folder. Being a folder comprised of only classes, it would be considered a class directory just as the `SubClasses` folder.
 
 #### Usage
 Here's an example incorporating all of the above methods.
