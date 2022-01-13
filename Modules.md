@@ -25,6 +25,12 @@ Yields until instance Object is wrapped via another thread. \
 Ex: Replicated `CustomObject` relies on UI which is made on client. No way to know if UI has been created yet, so must Await its creation.*\
 <br />
 ```css
+Initialize( customobject CustomObject )
+```
+```Returns nil```\
+Calls `Initialize` class function for the given `CustomObject`. Should be only called once either within class defined `new` function or by another script.\
+<br />
+```css
 Clone( customobject CustomObject )
 ```
 ```Returns customobject```\
