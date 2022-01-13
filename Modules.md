@@ -105,7 +105,6 @@ end
 local Ground = CO.Wrap(workspace.Baseplate,"Ground") --Contingent on "Ground" class existing
 Ground.Hardness = 100 --Setting "Hardness" as a custom property with value 100
 Ground.Anchored = true --You can also address properties that exist within the Instance; in this example it is BasePart property: "Anchored"
-Ground.SomePart = Instance.new("Part",workspace) --Will make this into a Streamable on the client. More on this below.
 Ground:Break() --Contingent on "Break" function being defined in the existing "Ground" class
 
 
@@ -137,23 +136,6 @@ Ground:GetPropertyChangedSignal("Parent"):Connect(function(newValue) --Also work
 																	 --(baseplate's) parent property changes
 	print(newValue)
 end)
-```
-Let's see how we can use what we made above on the client.
-```lua
---Some localscript
-
-local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
-local CO = require("CustomObjects") --Require "CustomObjects" module
-
-
-
-local player = game.Players.LocalPlayer
-
---Await--
-local UI = CO.Await(player.PlayerGui:WaitForChild("UI")) --Wait for UI to be wrapped from an asynchronous thread.
-
-
-
 ```
 
 <br />
