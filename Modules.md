@@ -3,42 +3,37 @@ Modules that come with the Evolve Framework.
 ## Custom Objects
 This module creates Custom Objects defined by classes you create within the `Classes` folder under `Modules`.
 
-#### Replication
-This module supports state replication to clients. It follows the same rules as existing Roblox instance state replication.\
-Replication only occurs when the base instance is parented to a replicated directory.
-
-| Replicated Directories | Non Replicated Directories |
-|------------------------|----------------------------|
-| Workspace              | ReplicatedFirst            |
-| Players                | NetworkClient              |
-| ReplicatedStorage      | ServerScriptService        |
-| StarterGui             | ServerStorage              |
-| StarterPack            | nil                        |
-| StarterPlayer          |                            |
-<br />
-
 #### Methods
 ```css
 new( instance Object, string Class, ... )
 ```
-```Returns instance, ...``` alongside any additional variables returned from class defined `new`.\
-Creates new `CustomObject` based on `new` constructor defined in the class specified by the second argument. Any more arguments will be passed to the user defined `new` constructor.\
+```Returns instance, ...``` alongside any additional variables returned from class defined `new` constructor.\
+Creates new `CustomObject` based on `new` constructor defined in the class specified by the second argument in Wrap. Any additional arguments will be passed to the user defined `new` constructor.\
 <br />
 ```css
 Wrap( instance Object, string Class )
 ```
 ```Returns customobject```\
 Wraps passed Object into `CustomObject`. Allows you to transform existing instances into `CustomObjects` to retain properties and explorer hierarchy.\
-If second argument `Class` is not provided, thread will yield until `Object` is wrapped via another thread. *Useful in waiting for `CustomObject` to load via another thread before continuing.*
 <br />
-
+```css
+Await( instance Object )
+```
+```Returns customobject```\
+Yields until instance Object is wrapped via another thread.\
+<br />
 ```css
 Clone( customobject CustomObject )
 ```
 ```Returns customobject```\
 Forwards `Clone` function call to base instance, duplicates all custom properties assigned, calls `Initialize` method within class of Cloned `CustomObject` (if defined), and generates new UUID.\
-*NOTE: Do __NOT__ call `Clone` function within an `Initialize` function. A safety is in place to error in the case, without it, an infinite loop of cloning would occur.*
+*NOTE: Do __NOT__ call `Clone` function within an `Initialize` function. A safety is in place to error in the case, without it, an infinite loop of cloning would occur.*\
 <br />
+```css
+GetUUID( customobject CustomObject )
+```
+```Returns number```\
+Returns unique ID assigned to all `CustomObjects`.\
 <br />
 ```css
 GetObject( customobject CustomObject )
@@ -53,26 +48,39 @@ GetClassName( customobject CustomObject )
 Returns name of Class that the `CustomObject` was created from.\
 <br />
 ```css
-GetUUID( customobject CustomObject )
+GetPropertyChangedSignal( customobject CustomObject, string Property )
 ```
-```Returns number```\
-Returns unique ID assigned to all `CustomObjects`.\
-<br />
-```css
-Await( customobject CustomObject, string Property )
-```
-```Returns number```\
-Yields until `Property` of `CustomObject` is assigned a value.
+```Returns RBXScriptConnection```\
+Returns Signal that is invoked when `CustomObject` with index `string` Property gets new value assigned.\
 <br />
 <br />
-#### Tracking Custom Objects with Streaming Enabled
-Because this framework is focused on efficiency with Streaming Enabled, I have employed the use of a custom UUID assignment system. This allows clients to remember the identity of streamed out Instances (and reassign `CustomObject` wrappers accordingly) when they are streamed back in, which is unfortunately not native behavior.
+#### Replication
+Replication was by far the most challenging aspect to design for this framework. Here's how it works. It parallels rules existing Roblox instance state replication follows. Replication only occurs when the base instance is parented to a replicated directory.
+
+| Replicated Directories | Non Replicated Directories |
+|------------------------|----------------------------|
+| Workspace              | ReplicatedFirst            |
+| Players                | NetworkClient              |
+| ReplicatedStorage      | ServerScriptService        |
+| StarterGui             | ServerStorage              |
+| StarterPack            | nil                        |
+| StarterPlayer          |                            |
+
+If your `CustomObject` is parented to a Replicated Directory here's what you need to keep in mind:
+1. If a property assigned to `CustomObject` is of type `table`
+	1.  Any indices other than of type `number` or type `string` are **not** supported. *I could support this, however, I have yet to find a scenario where it is necessary.*
+	2. `table.remove()` and `table.insert()` are **not** supported. Server and client tables will not be synced if you use either function to update table values. This is because neither invoke the `__newindex` metamethod required to detect state change.
+3. If a property assigned to `CustomObject` is of type `instance` or type `customobject` then it will be translated into a `Streamable` on the client side. This allows client scripts to `Observe()` when the `Value` is streamed in/out.
+
+#### Tracking CustomObjects with Streaming Enabled
+Because this framework is focused on ease of use with Streaming Enabled, I have employed the use of a custom UUID assignment system. This allows clients to remember the identity of streamed out Instances (and reassign `CustomObject` wrappers accordingly) when they are streamed back in, which is unfortunately not native behavior.
 
 #### Subclasses
 You can organize classes nested inside other classes. Just as an instance can have descendants. With a class named "Knob" in the `SubClasses` folder of a class named "Door", it can be referenced in a `Wrap` function by separating each class with a period: `.` .
 ```lua
 CO.Wrap(Instance, "Door.Knob") --Initializes only the Knob class. References its location through the Door class.
 ```
+The above code would also work if `Door` was not a class folder. Instead, if it was a folder with just other classes inside, it would be considered a class directory just as the `SubClasses` folder is.
 
 #### Usage
 Here's an example incorporating all of the above methods.
@@ -91,7 +99,7 @@ end
 
 
 --Wrap--
-local Ground = CO.Wrap(workspace.Baseplate,"Ground") --Contingent on "Ground" class being created
+local Ground = CO.Wrap(workspace.Baseplate,"Ground") --Contingent on "Ground" class existing
 Ground.Hardness = 100 --Setting "Hardness" as a custom property with value 100
 Ground.Anchored = true --You can also address properties that exist within the Instance; in this example it is BasePart property: "Anchored"
 Ground:Break() --Contingent on "Break" function being defined in the existing "Ground" class
@@ -114,7 +122,7 @@ print(Ground:GetClassName()) --prints "Ground"
 
 
 --GetUUID--
-print(Ground:GetUUID()) --prints "6"
+print(Ground:GetUUID()) --prints "2"
 
 ```
 <br />
@@ -129,7 +137,7 @@ new( string ClassName )
 ```
 ```Returns instance``` or ```Returns RBXScriptConnection```\
 Creates new `Event` of type `ClassName`. Handles parenting and naming if it is an `instance`.\
-This module incorporates stravant's *Good Signal* module. It offers a very performant alternative to `BindableEvents` using the new [Task Library](https://developer.roblox.com/en-us/api-reference/lua-docs/task). Passing "Signal" to this function will create a custom `RBXScriptConnection` and return it.
+This module incorporates @stravant's *Good Signal* module. It offers a very performant alternative to `BindableEvents` using the new [Task Library](https://developer.roblox.com/en-us/api-reference/lua-docs/task). Passing "Signal" to this function will create a custom `RBXScriptConnection` and return it.
 
 #### Usage
 I will show a simple example of a car being purchased. A purchase "Signal" event is defined in the "Car" class. It is then Fired within the Car class' "Purchase" function and the firing event is connected to and acted upon in a third script.
@@ -175,8 +183,11 @@ Although this example lacks practicality, you can see the custom "Signal" Event 
 <br />
 
 ## Maid
-Maid class incorporated from Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html).\
-*Works with Signal Event created via `Events` module.*
+Maid class incorporated from Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html). Maid is sent as a parameter in `Initialize` class function. It cleans/is destroyed whenever `CustomObject` is streamed out or manually removed/parented to `nil`.
+
+__Changes I made for Evolve:__
+ - *Accepts tables and iterates and cleans up all indices(sets to nil and Destroys values if able).*
+ - *Works with Signals created via `Events` module.*
 
 <br />
 <br />
