@@ -20,7 +20,9 @@ Wraps passed Object into `CustomObject`. Allows you to transform existing instan
 Await( instance Object )
 ```
 ```Returns customobject```\
-Yields until instance Object is wrapped via another thread.\
+Yields until instance Object is wrapped via another thread. \
+*Exists exclusively to sync the asynchronous processes of replication and client's independant creation of `CustomObjects`. \
+Ex: Replicated `CustomObject` relies on UI which is made on client. No way to know if UI has been created yet, so must Await its creation.*\
 <br />
 ```css
 Clone( customobject CustomObject )
@@ -84,7 +86,7 @@ CO.Wrap(Instance, "Door.Knob") --Initializes only the Knob class. References its
 The above code would also work if `Door` was not a class folder. Being a folder comprised of only classes, it would be considered a class directory just as the `SubClasses` folder.
 
 #### Usage
-Here's an example incorporating all of the above methods.
+Here's an example incorporating the above functions.
 ```lua
 --Some script
 
@@ -103,6 +105,7 @@ end
 local Ground = CO.Wrap(workspace.Baseplate,"Ground") --Contingent on "Ground" class existing
 Ground.Hardness = 100 --Setting "Hardness" as a custom property with value 100
 Ground.Anchored = true --You can also address properties that exist within the Instance; in this example it is BasePart property: "Anchored"
+Ground.SomePart = Instance.new("Part",workspace) --Will make this into a Streamable on the client. More on this below.
 Ground:Break() --Contingent on "Break" function being defined in the existing "Ground" class
 
 
@@ -111,6 +114,10 @@ local newGround = Ground:Clone() --Clones base instance along with all propertie
 Ground:Destroy() --Calling destroy on CustomObject will Destroy base instance and remove the CustomObject wrapper
 newGround.Parent = workspace --Addressing BasePart "Parent" property of base instance
 Ground = newGround
+
+
+--GetUUID--
+print(Ground:GetUUID()) --prints "3"
 
 
 --GetObject--
@@ -122,12 +129,37 @@ newPart.Parent = Ground:GetObject() --"GetObject" function was needed here since
 print(Ground:GetClassName()) --prints "Ground"
 
 
---GetUUID--
-print(Ground:GetUUID()) --prints "2"
+--GetPropertyChangedSignal--
+Rain:GetPropertyChangedSignal("IsFalling"):Connect(function(newValue) --Returns when custom property changes
+	print(newValue)
+end)
+Ground:GetPropertyChangedSignal("Parent"):Connect(function(newValue) --Also works- returns when base instance-
+																	 --(baseplate's) parent property changes
+	print(newValue)
+end)
+```
+Let's see how we can use what we made above on the client.
+```lua
+--Some localscript
+
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
+local CO = require("CustomObjects") --Require "CustomObjects" module
+
+
+
+local player = game.Players.LocalPlayer
+
+--Await--
+local UI = CO.Await(player.PlayerGui:WaitForChild("UI")) --Wait for UI to be wrapped from an asynchronous thread.
+
+
 
 ```
-<br />
 
+<br />
+<br />
+<br />
+<br />
 
 ## Events
 This module handles creation of Events.
@@ -178,17 +210,17 @@ end)
 ```
 Although this example lacks practicality, you can see the custom "Signal" Event being  initialized, connected to, and fired, displaying the cross script functionality available with the new bindable event alternative, "Signal".\
 \
-*This use case does not cover all possible event types being created but they follow the same construction procedure as displayed in the first script example.*
+*This use case does not cover all possible event types being created but they follow the same construction procedure as displayed in the first script example.*\
 <br />
 <br />
 <br />
 
 ## Maid
-Maid class incorporated from Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html). Maid is sent as a parameter in `Initialize` class function. It cleans/is destroyed whenever `CustomObject` is streamed out or manually removed/parented to `nil`.
+Maid class incorporated from @Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html). Maid is sent as a parameter in `Initialize` class function. It cleans/is destroyed whenever `CustomObject` is streamed out or manually removed/parented to `nil`.
 
 __Changes I made for Evolve:__
  - *Accepts tables and iterates and cleans up all indices(sets to nil and Destroys values if able).*
- - *Works with Signals created via `Events` module.*
+ - *Works with Signals created via `Events` module.*\
 
 <br />
 <br />
@@ -219,6 +251,7 @@ tbl["One"]=1,tbl["Two"]=2,tbl["Three"]=3 --Inputting values
 print(#tbl) --prints "3"
 
 ```
+<br />
 <br />
 <br />
 <br />
