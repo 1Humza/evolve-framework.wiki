@@ -28,7 +28,7 @@ Ex: Replicated `CustomObject` relies on UI which is made on client. No way to kn
 Initialize( customobject CustomObject )
 ```
 ```Returns nil```\
-Calls `Initialize` class function for the given `CustomObject`. Should be only called once either within class defined `new` function or by another script.\
+Calls `Initialize` function as defined in class for the given `CustomObject`. Should be only called once either within class defined `new` function or by another script.\
 <br />
 ```css
 Clone( customobject CustomObject )
@@ -269,4 +269,3 @@ print(typeof(Signal)) --Using our extended 'typeof' function, 'print' outputs "R
 <br />
 <br />
 <br />
- 
