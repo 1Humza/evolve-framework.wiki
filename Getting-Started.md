@@ -56,28 +56,6 @@ end
 
 return Door
 ```
-```lua
---Door Class Client Module Script
-
-local Door = {}
-
-local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
-
-function Door.new(self)
-   self:Initialize() --Make sure object is automatically initialized after this function.
-end
-
-function Door:Initialize() --Called every time CustomObject is created using this class after 'new' function
-                           --if `Initialize` function is called in `new` function or whenever called manually.
-   print("Door client initialized")
-end
-
-function Door:ClientFunction()
-   print("Door client function called")
-end
-
-return Door
-```
 You are half way there! Now we just need to create our Door using the class module we created.
 ```lua
 --Some script
@@ -100,16 +78,46 @@ print(redDoor:IsOpen()) --prints 'false'
 ```
 
 ## Replication
-Since the above code creates a **new** `CustomObject` with our `Door` class currently parented to nil. Thus, we must parent it to a replicated directory such as `workspace` to allow the client to synchronize with its state.
+Let's look at the client side of this class:
+```lua
+--Door Class Client Module Script
+
+local Door = {}
+
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
+
+function Door.new(self)
+   self:Initialize() --Make sure object is automatically initialized after this function.
+end
+
+function Door:Initialize(maid) --Called every time CustomObject is created using this class after 'new' function
+                           --if `Initialize` function is called in `new` function or whenever called manually.
+   maid:GiveTask(Door.Knob:Observe(function(observeMaid) --Give maid observe connection and provide a handler to-
+   														 --manually initialize Door.Knob everytime it streams in.
+   	  Door.Knob.Value:Initialize()
+   end))
+   print("Door client initialized")
+end
+
+function Door:ClientFunction()
+   print("Door client function called")
+end
+
+return Door
+```
+Since replication is an asynchronous process, to avoid the `CustomObject` Knob from automatically running the `Initialize` class function, we don't call it within the Knob class' `new` function. Instead, we call it within our door class whenever it is streamed in through the `Observe` function of the provided `Stremable`. This allows us to have syncronized control over when Knob is `Initialize`'d. \
+\
+Our Door is currently parented to nil. Thus, we must parent it to a replicated directory such as `workspace` to allow the client to synchronize with its state and run any corresponding code.
 
 ```lua
 --Continuation of script block above
 
-redDoor.Parent = workspace --Parenting Door to workspace(replicated directory) will trigger replication of state to the client
+redDoor.Parent = workspace --Parenting Door to workspace(replicated directory) will trigger replication to the client
 
 wait(1)
 redDoor.Test = true
 ```
+
 Now let's get into how we reference our replicated `CustomObject` on clients.
 ```lua
 --Some localscript
@@ -119,8 +127,7 @@ local CO = require("CustomObjects") --Require "CustomObjects" module
 
 local redDoor = CO.Wrap(workspace:WaitForChild("Door")) --Without a specific class specified as the second argument, yields-
 					                --until Custom Object finished replicating onto client.
-                                                        --prints 'Door client initialized'
-                    
+                 
 Door:ClientFunction() --prints 'Door client function called'
 
 
