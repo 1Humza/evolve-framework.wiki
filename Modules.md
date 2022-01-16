@@ -163,7 +163,7 @@ Creates new streamable, one of two types:
    - **B** `number` UUID
  - `instance`
    - **A** `instance` Parent
-   - **B** `string` childName
+   - **B** `string` Child
 <br />
 <br />
 
