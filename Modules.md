@@ -149,6 +149,17 @@ end)
 <br />
 <br />
 
+## Maid
+Maid class incorporated from @Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html). Maid is sent as a parameter in `Initialize` class function. It cleans/is destroyed whenever `CustomObject` is streamed out or manually removed/parented to `nil`.
+
+__Changes I made for Evolve:__
+ - *Accepts tables and iterates and cleans up all indices(sets to nil and Destroys values if able).*
+ - *Works with Signals created via `Events` module.*\
+
+<br />
+<br />
+<br />
+
 ## Streamable
 This module streamlines acting on instances streaming in and out. Provides powerful alternative to yielding for instances commonly in the form of `:WaitForChild()`. Allows developer to define code to run in the event of a `CustomObject` or instance streaming in *or* out. `WaitForChild` only yields thread until child with specified name is added.
 
@@ -171,7 +182,7 @@ Creates new streamable, one of two types:
 Compound( table Streamables , function Handler(maid) )
 ```
 ```Returns maid```\
-Powerful function that fires `Handler` with maid as parameter whenever all streamables within the `Streamables` table have loaded. Given maid is clean up when atleast one of the streamables within the `Streamables` table is removed.
+Powerful function that fires `Handler` with maid as parameter whenever all streamables within the `Streamables` table have loaded. Given maid is clean up when atleast one of the streamables within the `Streamables` table is removed.\
 <br />
 <br />
 
@@ -286,17 +297,6 @@ Although this example lacks practicality, you can see the custom "Signal" Event 
 \
 *This use case does not cover all possible event types being created but they follow the same construction procedure as displayed in the first script example.*\
 <br />
-<br />
-<br />
-<br />
-
-## Maid
-Maid class incorporated from @Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html). Maid is sent as a parameter in `Initialize` class function. It cleans/is destroyed whenever `CustomObject` is streamed out or manually removed/parented to `nil`.
-
-__Changes I made for Evolve:__
- - *Accepts tables and iterates and cleans up all indices(sets to nil and Destroys values if able).*
- - *Works with Signals created via `Events` module.*\
-
 <br />
 <br />
 <br />
