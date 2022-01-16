@@ -184,13 +184,12 @@ Compound( table Streamables , function Handler(maid) )
 ```Returns maid```\
 Powerful function that fires `Handler` with maid as parameter whenever all streamables within the `Streamables` table have loaded. Given maid is clean up when atleast one of the streamables within the `Streamables` table is removed.\
 <br />
-<br />
 
 ```css
 Observe( streamable Streamable , function Handler(maid) )
 ```
 ```Returns RBXScriptConnection```\
-Connects `Handler` to event that fires when `Streamable` "Value" is added.
+Connects `Handler` to event that fires when `Streamable` "Value" is added.\
 
 #### Usage
 I will show a simple example using everything this module has to offer.
