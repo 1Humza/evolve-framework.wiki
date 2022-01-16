@@ -136,11 +136,11 @@ print(Ground:GetClassName()) --prints "Ground"
 
 --GetPropertyChangedSignal--
 Rain:GetPropertyChangedSignal("IsFalling"):Connect(function(newValue) --Returns when custom property changes
-	print(newValue)
+   print(newValue)
 end)
 Ground:GetPropertyChangedSignal("Parent"):Connect(function(newValue) --Also works- returns when base instance-
 																	 --(baseplate's) parent property changes
-	print(newValue)
+   print(newValue)
 end)
 ```
 
@@ -163,42 +163,73 @@ Creates new streamable, one of two types:
    - **B** `number` UUID
  - `instance`
    - **A** `instance` Parent
-   - **B** `string` Name
-
+   - **B** `string` childName
 <br />
+<br />
+
 ```css
 Compound( table Streamables , function Handler(maid) )
 ```
 ```Returns maid```\
 Powerful function that fires `Handler` with maid as parameter whenever all streamables within the `Streamables` table have loaded. Given maid is clean up when atleast one of the streamables within the `Streamables` table is removed.
-
 <br />
+<br />
+
 ```css
 Observe( streamable Streamable , function Handler(maid) )
 ```
-```Returns maid```\
-Something
+```Returns RBXScriptConnection```\
+Connects `Handler` to event that fires when `Streamable` "Value" is added.
 
 #### Usage
 I will show a simple example using everything this module has to offer.
 ```lua
---Car Class Module Script
-local Car = {}
+--Bed Class Client Module
 
-local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
-local Events = require("Events") --Require "Events" module
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve"))
 
-Car.Purchased = Events.new("Signal")
+local Streamable = require("Streamable")
 
-function Car:Purchase()
-   self.Purchased:Fire()
+function Bed.new(self)
+   self:Initialize()
 end
 
-return Car
+function Bed:Initialize(maid)
+
+    --new--
+	local pillow1 = Streamable.new(self.Pillows,"1") --Create streamable for a BasePart
+	local pillow2 = Streamable.new(self.Pillows,"2") --Create streamable for a BasePart
+    
+    
+    --Observe--
+    maid:GiveTask(pillow1:Observe(function(observeMaid) --Listen for when child "1" is added to parent 'self.Pillows'
+    	--Here we can run code when "1" is added
+        pillow1.Value.Anchored = false --Must use .Value to reference our object within the `streamable`
+    end)) --maid will clean up returned connection when Bed is removed.
+	
+    
+    --Compound--
+    local dependencies = {pillow1,pillow2,self.Interaction} --Combine into list to compound.
+    							    --self.Interaction is representing a `customobject` that has been-
+                                                            --replicated and has taken the form of a `streamable` on the client.
+    
+    maid:GiveTask(Streamable.Compound(dependencies,function(compoundMaid) --Compound our 'dependencies' list and provide our handler
+    	--Here we can run bed-related code that requires our dependencies to be present.
+        pillow1.Value.Anchored = false
+        pillow2.Value.Anchored = false
+        self.Interaction.Value.Anchored = false
+
+        compoundMaid:GiveTask(function()
+           --Here we can run code that runs when one of our dependencies are unloaded.
+           pillow1.Value.Anchored = true
+           pillow2.Value.Anchored = true
+           self.Interaction.Value.Anchored = true
+        end)
+
+    end)) --Give the returned maid to our CustomObject maid.
+    	  --Returned maid contains `Observe` connections for each `streamable`.
+end
 ```
-Although this example lacks practicality, you can see the custom "Signal" Event being  initialized, connected to, and fired, displaying the cross script functionality available with the new bindable event alternative, "Signal".\
-\
-*This use case does not cover all possible event types being created but they follow the same construction procedure as displayed in the first script example.*
 
 <br />
 <br />
