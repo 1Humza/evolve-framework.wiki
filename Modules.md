@@ -288,6 +288,7 @@ Although this example lacks practicality, you can see the custom "Signal" Event 
 <br />
 <br />
 <br />
+<br />
 
 ## Maid
 Maid class incorporated from @Quenty's Nevermore. Read his documentation [here](https://quenty.github.io/api/classes/Maid.html). Maid is sent as a parameter in `Initialize` class function. It cleans/is destroyed whenever `CustomObject` is streamed out or manually removed/parented to `nil`.
