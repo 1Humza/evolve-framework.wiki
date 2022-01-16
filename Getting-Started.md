@@ -28,12 +28,14 @@ function Door.new(self, Color) --Called every time Custom Object is created.
    self:Initialize() --Schedules `Initialize` function to be called after `new` function returns.
    local newDoor = Instance.new("Part")
    newDoor.BrickColor = Color --Parameters are passed through to this constructor.
+   
+   self.OpenStatus = false --Set initial property values.
+   
    return newDoor --Returns an Instance of which wrapper will be applied to.
 end
 
-function Door:Initialize() --Called every time CustomObject is created using this class after 'new' function
-                           --if `Initialize` function is called in `new` function or whenever called manually.
-   self.OpenStatus = false
+function Door:Initialize(maid) --Called every time CustomObject is created using this class after 'new' function
+                               --if `Initialize` function is called in `new` function or whenever called manually.
 end
 
 
@@ -91,7 +93,7 @@ function Door.new(self)
 end
 
 function Door:Initialize(maid) --Called every time CustomObject is created using this class after 'new' function
-                           --if `Initialize` function is called in `new` function or whenever called manually.
+                               --if `Initialize` function is called in `new` function or whenever called manually.
    maid:GiveTask(Door.Knob:Observe(function(observeMaid) --Give maid observe connection and provide a handler to-
    														 --manually initialize Door.Knob everytime it streams in.
    	  Door.Knob.Value:Initialize()
