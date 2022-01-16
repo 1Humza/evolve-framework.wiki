@@ -149,8 +149,64 @@ end)
 <br />
 <br />
 
+## Streamable
+This module streamlines acting on instances streaming in and out. Provides powerful alternative to yielding for instances commonly in the form of `:WaitForChild()`. Allows developer to define code to run in the event of a `CustomObject` or instance streaming in *or* out. `WaitForChild` only yields thread until child with specified name is added.
+
+#### Methods
+```css
+new( variable A , variable B )
+```
+```Returns streamable```\
+Creates new streamable, one of two types:
+ - `customobject`
+   - **A** `customobject` CustomObject
+   - **B** `number` UUID
+ - `instance`
+   - **A** `instance` Parent
+   - **B** `string` Name
+
+<br />
+```css
+Compound( table Streamables , function Handler(maid) )
+```
+```Returns maid```\
+Powerful function that fires `Handler` with maid as parameter whenever all streamables within the `Streamables` table have loaded. Given maid is clean up when atleast one of the streamables within the `Streamables` table is removed.
+
+<br />
+```css
+Observe( streamable Streamable , function Handler(maid) )
+```
+```Returns maid```\
+Something
+
+#### Usage
+I will show a simple example using everything this module has to offer.
+```lua
+--Car Class Module Script
+local Car = {}
+
+local require = require(game:GetService("ReplicatedStorage"):WaitForChild("Evolve")) --Require module loader
+local Events = require("Events") --Require "Events" module
+
+Car.Purchased = Events.new("Signal")
+
+function Car:Purchase()
+   self.Purchased:Fire()
+end
+
+return Car
+```
+Although this example lacks practicality, you can see the custom "Signal" Event being  initialized, connected to, and fired, displaying the cross script functionality available with the new bindable event alternative, "Signal".\
+\
+*This use case does not cover all possible event types being created but they follow the same construction procedure as displayed in the first script example.*
+
+<br />
+<br />
+<br />
+<br />
+
 ## Events
-This module handles creation of Events.
+This module incorporates @stravant's *Good Signal* module. It offers a very performant alternative to `BindableEvents` using the new [Task Library](https://developer.roblox.com/en-us/api-reference/lua-docs/task). Passing "Signal" to this function will create a custom `RBXScriptConnection` and return it.
 
 #### Methods
 ```css
@@ -158,7 +214,6 @@ new( string ClassName )
 ```
 ```Returns instance``` or ```Returns RBXScriptConnection```\
 Creates new `Event` of type `ClassName`. Handles parenting and naming if it is an `instance`.\
-This module incorporates @stravant's *Good Signal* module. It offers a very performant alternative to `BindableEvents` using the new [Task Library](https://developer.roblox.com/en-us/api-reference/lua-docs/task). Passing "Signal" to this function will create a custom `RBXScriptConnection` and return it.
 
 #### Usage
 I will show a simple example of a car being purchased. A purchase "Signal" event is defined in the "Car" class. It is then Fired within the Car class' "Purchase" function and the firing event is connected to and acted upon in a third script.
