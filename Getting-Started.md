@@ -29,7 +29,8 @@ function Door.new(self, Color) --Called every time Custom Object is created.
    local newDoor = Instance.new("Part")
    newDoor.BrickColor = Color --Parameters are passed through to this constructor.
    
-   self.OpenStatus = false --Set initial property values. Set them here instead of `Initialize` to avoid unnecessary state-changed events firing.
+   self.OpenStatus = false --Set initial property values.
+                           --Set them here instead of `Initialize` to avoid unnecessary state-changed events firing.
    
    return newDoor --Returns an Instance of which wrapper will be applied to.
 end
