@@ -61,7 +61,6 @@ GetPropertyChangedSignal( customobject CustomObject, string Property )
 ```Returns RBXScriptConnection```\
 Returns Signal that is invoked when `CustomObject` with index `string` Property gets new value assigned.\
 <br />
-<br />
 #### Replication
 Replication was by far the most challenging aspect to design for this framework. Here's how it works:\
 It parallels rules existing Roblox instance state replication follows. Specifically, it only occurs when the base instance is parented to a replicated directory.
@@ -90,6 +89,13 @@ You can organize classes nested inside other classes. Just as an instance can ha
 CO.Wrap(Instance, "Door.Knob") --Initializes only the Knob class. References its location through the Door class.
 ```
 The above code would also work if `Door` was not a class folder. Being a folder comprised of only classes, it would be considered a class directory just as the `SubClasses` folder.
+
+#### Binders
+You can easily `Wrap()` instances adding `CollectionService` tag with the class path prefixed with `Class.`. This is made extremely simple with the [Tag Editor](https://www.roblox.com/library/948084095/Tag-Editor) plugin by @Sweetheartichoke.\
+![image](https://user-images.githubusercontent.com/70859111/149679640-261665ff-a706-42a5-96ef-3b6e3412debe.png)\
+Since this instance is tagged with `Class.UI` it will be automatically wrapped. It is equivolent to `CO.Wrap(Instance,"Class.UI")`.
+
+Binders are active on both the client and server. However, in `Starter` directories, binding is not active because these directories clone to other directories. To avoid wrapping the same instance twice, only the cloned instance will be binded. So, a Tool in `StarterPack` will only be wrapped one time when it is cloned into `game.Players.LocalPlayer.Backpack`.
 
 #### Usage
 Here's an example incorporating the above functions.
@@ -139,7 +145,7 @@ Rain:GetPropertyChangedSignal("IsFalling"):Connect(function(newValue) --Returns 
    print(newValue)
 end)
 Ground:GetPropertyChangedSignal("Parent"):Connect(function(newValue) --Also works- returns when base instance-
-																	 --(baseplate's) parent property changes
+								     --(baseplate's) parent property changes
    print(newValue)
 end)
 ```
