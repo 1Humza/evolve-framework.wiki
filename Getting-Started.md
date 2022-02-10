@@ -37,6 +37,7 @@ end
 
 function Door:Initialize(maid) --Called every time CustomObject is created using this class after 'new' function
                                --if `Initialize` function is called in `new` function or whenever called manually.
+   self.Knob = Instance.new("Part",workspace)
 end
 
 
@@ -95,10 +96,13 @@ end
 
 function Door:Initialize(maid) --Called every time CustomObject is created using this class after 'new' function
                                --if `Initialize` function is called in `new` function or whenever called manually.
-   maid:GiveTask(Door.Knob:Observe(function(observeMaid) --Give maid observe connection and provide a handler to-
-   														 --manually initialize Door.Knob everytime it streams in.
-   	  Door.Knob.Value:Initialize()
+   maid:GiveTask(self.Knob:Observe(function(observeMaid) --Give maid observe connection and provide a handler to-
+							 --manually initialize Door.Knob everytime it streams in.
+   	--self.Knob.Value:Initialize()
+   	--self.Knob.Value is actually BasePart(for simplicity) but if it were a CustomObject I would uncomment above line.
+   	print("Knob loaded:",self.Knob.Value)
    end))
+   	
    print("Door client initialized")
 end
 
